@@ -107,13 +107,15 @@
   function rank() { const n = badges().length; let r = RANKS[0][1]; RANKS.forEach(([k, name]) => { if (n >= k) r = name; }); return r; }
 
   // ------------------------------------------------------------ fejléc, lábléc
-  function header(active, base) {
+  // opts.embedded: a virtuális pálya maga intézi a belépést és a letöltést, itt csak a menüt rajzoljuk ki
+  function header(active, base, opts) {
     base = base || '';
-    if (cloud() && !window.KodfejtoCloud.session()) {
+    const embedded = !!(opts && opts.embedded);
+    if (!embedded && cloud() && !window.KodfejtoCloud.session()) {
       location.replace(base + 'belepes.html?vissza=' + encodeURIComponent(location.pathname.split('/').slice(-2).join('/') + location.hash));
       return;
     }
-    if (cloud()) {
+    if (!embedded && cloud()) {
       window.KodfejtoCloud.pull(false).then((changed) => {
         if (!changed) return;
         header(active, base);
@@ -132,6 +134,7 @@
       ['help', 'Súgó', base + 'sugo.html'],
     ];
     const el = document.getElementById('siteHeader');
+    if (!el) return;
     el.className = 'site-header';
     el.innerHTML = `
       <a class="logo" href="${base}index.html">

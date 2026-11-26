@@ -16,7 +16,7 @@
 (function (root) {
   'use strict';
 
-  const CARD = 40; // a kártyák 4 × 4 cm-esek
+  const CARD = 40; // a kártyák 40 × 40 mm-esek
   const STILL_MS = 800, STILL_MM = 2, STILL_DEG = 1;
 
   const r = (x0, x1, y0, y1) => ({ x0, x1, y0, y1 });

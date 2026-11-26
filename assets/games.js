@@ -153,7 +153,7 @@
       }
       const st = G.cur.start;
       g += `<rect x="${PAD + st.x * CELL + 6}" y="${PAD + (N - 1 - st.y) * CELL + 6}" width="${CELL - 12}" height="${CELL - 12}" rx="10" fill="none" stroke="#FFC93C" stroke-width="4" stroke-dasharray="8 6"/>`;
-      g += `<text x="${PAD}" y="${PAD - 10}" font-size="14" font-weight="800" fill="#55657F">1 négyzet = 20 cm · a sárga keret a rajt</text>`;
+      g += `<text x="${PAD}" y="${PAD - 10}" font-size="14" font-weight="800" fill="#55657F">1 négyzet = ${mode === 'python' ? '200 mm' : '20 cm'} · a sárga keret a rajt</text>`;
       g += '<polyline id="trail" fill="none" stroke="#2F6FED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points=""/>';
       g += '<g id="mark"></g>';
       g += `<g id="robot" transform="translate(${cx(st.x)} ${cy(st.y)}) rotate(${st.h * 90})" style="pointer-events:none">${robotSVG(62)}</g>`;
@@ -381,30 +381,30 @@
   const EV = ['events', 'when program starts', 0];
   const BUGS = {
     python: [
-      { goal: 'Menj előre 20 cm-t!', lines: ['bal = Motor(Port.A)', 'jobb = Motor(Port.B)', 'robot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)', 'robot.straight(200)'], bug: 0,
+      { goal: 'Menj előre 200 mm-t!', lines: ['bal = Motor(Port.A)', 'jobb = Motor(Port.B)', 'robot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)', 'robot.straight(200)'], bug: 0,
         saw: 'A robot helyben pörög, mint egy búgócsiga. 🌀', why: 'A bal motor fordítva ül a robotban. Meg kell neki mondani, hogy neki a fordított forgás az előre.', fix: 'bal = Motor(Port.A, Direction.COUNTERCLOCKWISE)' },
-      { goal: 'Menj előre 20 cm-t, aztán csipogj!', lines: ['robot.straight(20)', 'hub.speaker.beep()'], bug: 0,
-        saw: 'A robot alig mozdult: csak 2 centit ment.', why: 'Pythonban milliméterben adjuk meg a távolságot: 20 cm = 200 mm.', fix: 'robot.straight(200)' },
+      { goal: 'Menj előre 200 mm-t, aztán csipogj!', lines: ['robot.straight(20)', 'hub.speaker.beep()'], bug: 0,
+        saw: 'A robot alig mozdult: csak 20 mm-t ment.', why: 'Pythonban milliméterben adjuk meg a távolságot: 200 mm-hez 200-at kell írni.', fix: 'robot.straight(200)' },
       { goal: 'Csipogj, várj 1 másodpercet, aztán csipogj újra!', lines: ['hub.speaker.beep()', 'wait(1)', 'hub.speaker.beep()'], bug: 1,
         saw: 'A két csipogás szinte egybeolvadt.', why: 'A wait() ezredmásodpercben számol: 1 másodperc = 1000.', fix: 'wait(1000)' },
-      { goal: 'Menj 20 cm-t, fordulj BALRA, aztán menj még 10 cm-t!', lines: ['robot.straight(200)', 'robot.turn(90)', 'robot.straight(100)'], bug: 1,
+      { goal: 'Menj 200 mm-t, fordulj BALRA, aztán menj még 100 mm-t!', lines: ['robot.straight(200)', 'robot.turn(90)', 'robot.straight(100)'], bug: 1,
         saw: 'A robot jobbra fordult.', why: 'Pythonban a pozitív szám jobbra fordít. Balra negatív számmal: -90.', fix: 'robot.turn(-90)' },
       { goal: 'Rajzolj négyzetet!', lines: ['for i in range(3):', '    robot.straight(200)', '    robot.turn(90)'], bug: 0,
         saw: 'A négyzetnek csak 3 oldala lett.', why: 'A négyzetnek 4 oldala van, ezért a ciklusnak 4-szer kell ismételnie.', fix: 'for i in range(4):' },
       { goal: 'Rajzolj négyzetet!', lines: ['for i in range(4):', '    robot.straight(200)', 'robot.turn(90)'], bug: 2,
-        saw: 'A robot 80 cm-t ment egyenesen, és csak a legvégén fordult egyet.', why: 'A fordulás nincs beljebb húzva, ezért nem tartozik a ciklushoz: csak egyszer fut le, a végén.', fix: '    robot.turn(90)' },
+        saw: 'A robot 800 mm-t ment egyenesen, és csak a legvégén fordult egyet.', why: 'A fordulás nincs beljebb húzva, ezért nem tartozik a ciklushoz: csak egyszer fut le, a végén.', fix: '    robot.turn(90)' },
       { goal: 'Rajzolj négyzetet a negyzet szóval!', lines: ['def negyzet():', '    for i in range(4):', '        robot.straight(150)', '        robot.turn(90)', '', 'negyzet'], bug: 5,
         saw: 'A robot meg sem mozdult.', why: 'Kimondáskor kell a zárójel. Zárójel nélkül a robot csak gondol a szóra, de nem csinálja meg.', fix: 'negyzet()' },
       { goal: 'Rajzolj négyzetet a negyzet szóval!', lines: ['negyzet()', '', 'def negyzet():', '    for i in range(4):', '        robot.straight(150)', '        robot.turn(90)'], bug: 0,
         saw: "Hibaüzenet: NameError: name 'negyzet' is not defined", why: 'A robot fentről lefelé olvas. A szót előbb meg kell tanítani (def), és csak utána lehet kimondani.', fix: 'a negyzet() sort a def rész alá kell tenni' },
       { goal: 'Ha a színszenzor pirosat lát, csipogj!', lines: ['if szem.color() = Color.RED:', '    hub.speaker.beep(800, 200)'], bug: 0,
         saw: 'Hibaüzenet: SyntaxError – a robot nem érti a programot.', why: 'Összehasonlításhoz két egyenlőségjel kell: ==. Az egy egyenlőségjel névadás.', fix: 'if szem.color() == Color.RED:' },
-      { goal: 'Menj előre 20 cm-t!', lines: ['bal = Motor(Port.A, Direction.COUNTERCLOCKWISE)', 'jobb = Motor(Port.C)', 'robot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)', 'robot.straight(200)'], bug: 1,
+      { goal: 'Menj előre 200 mm-t!', lines: ['bal = Motor(Port.A, Direction.COUNTERCLOCKWISE)', 'jobb = Motor(Port.C)', 'robot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)', 'robot.straight(200)'], bug: 1,
         saw: 'Hibaüzenet: ENODEV – ezen a kapun nincs motor.', why: 'Az iskolai robotnál a jobb motor a B kapuban van. A C kapuban a színszenzor ül.', fix: 'jobb = Motor(Port.B)' },
-      { goal: 'Menj előre 20 cm-t!', lines: ['robot = DriveBase(bal, jobb, wheel_diameter=5.6, axle_track=112)', 'robot.straight(200)'], bug: 0,
+      { goal: 'Menj előre 200 mm-t!', lines: ['robot = DriveBase(bal, jobb, wheel_diameter=5.6, axle_track=112)', 'robot.straight(200)'], bug: 0,
         saw: 'A robot nagyon messzire ment, és nekiment a falnak.', why: 'A kerék átmérője is milliméterben kell: 56. Ha 5.6-ot írsz, a robot azt hiszi, pici a kereke, ezért tízszer annyit forgatja.', fix: 'robot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)' },
-      { goal: 'Menj előre 20 cm-t, aztán tolass vissza a rajtra!', lines: ['robot.straight(200)', 'robot.straight(200)'], bug: 1,
-        saw: 'A robot 40 cm-t ment előre.', why: 'Hátrafelé mínusz számmal megy a robot.', fix: 'robot.straight(-200)' },
+      { goal: 'Menj előre 200 mm-t, aztán tolass vissza a rajtra!', lines: ['robot.straight(200)', 'robot.straight(200)'], bug: 1,
+        saw: 'A robot 400 mm-t ment előre.', why: 'Hátrafelé mínusz számmal megy a robot.', fix: 'robot.straight(-200)' },
     ],
     blocks: [
       { goal: 'Menj 20 cm-t, fordulj derékszögben jobbra, aztán menj még 20 cm-t!', lines: [EV, ['movement', 'move ↑ for 20 cm'], ['movement', 'move right: 100 for 90 degrees'], ['movement', 'move ↑ for 20 cm']], bug: 2,
@@ -511,14 +511,14 @@
   // A sorok a helyes sorrendben vannak megadva; a játék megkeveri őket.
   const ORDER = {
     python: [
-      { goal: 'Menj előre 20 cm-t, fordulj jobbra, aztán menj még 10 cm-t!', lines: ['robot.straight(200)', 'robot.turn(90)', 'robot.straight(100)'] },
+      { goal: 'Menj előre 200 mm-t, fordulj jobbra, aztán menj még 100 mm-t!', lines: ['robot.straight(200)', 'robot.turn(90)', 'robot.straight(100)'] },
       { goal: 'Számolj vissza 3-tól 1-ig (minden szám után várj 1 másodpercet), a végén csipogj!', lines: ['hub.display.text("3")', 'wait(1000)', 'hub.display.text("2")', 'wait(1000)', 'hub.display.text("1")', 'hub.speaker.beep()'] },
       { goal: 'Rajzolj négyzetet (minden oldalnál előbb menj, aztán fordulj), a végén csipogj!', lines: ['for i in range(4):', '    robot.straight(200)', '    robot.turn(90)', 'hub.speaker.beep()'] },
       { goal: 'Taníts meg a robotnak egy „csipog” szót (csipogjon, aztán várjon), és mondd ki kétszer!', lines: ['def csipog():', '    hub.speaker.beep(800, 100)', '    wait(200)', 'csipog()', 'csipog()'] },
       { goal: 'Kapcsold be a giroszkópot, várd meg, amíg kész, aztán fordulj 90 fokot!', lines: ['robot.use_gyro(True)', 'while not hub.imu.ready():', '    wait(10)', 'robot.turn(90)'] },
       { goal: 'Ha a színszenzor pirosat lát, csipogj magasat, különben mélyet!', lines: ['if szem.color() == Color.RED:', '    hub.speaker.beep(800, 200)', 'else:', '    hub.speaker.beep(300, 200)'] },
       { goal: 'Házi WRO: menj a kosárhoz, vedd fel (zöld fény, várj), vidd el, és tedd le (kék fény, várj)!', lines: ['robot.straight(258)', 'hub.light.on(Color.GREEN)', 'wait(1000)', 'robot.straight(370)', 'hub.light.on(Color.BLUE)', 'wait(1000)'] },
-      { goal: 'Menj előre 20 cm-t, fordulj meg, és gyere vissza a rajtra!', lines: ['robot.straight(200)', 'robot.turn(180)', 'robot.straight(200)'] },
+      { goal: 'Menj előre 200 mm-t, fordulj meg, és gyere vissza a rajtra!', lines: ['robot.straight(200)', 'robot.turn(180)', 'robot.straight(200)'] },
     ],
     blocks: [
       { goal: 'Menj előre 20 cm-t, fordulj jobbra, aztán menj még 10 cm-t!', lines: [['movement', 'move ↑ for 20 cm'], ['movement', 'move right: 100 for 180 degrees'], ['movement', 'move ↑ for 10 cm']] },

@@ -39,7 +39,7 @@
       { n: 4, title: '4. Parkolás' },
       { n: 5, title: '5. Bónusz: sziklák és korlát' },
     ],
-    help: 'A 4 színes mintát (4 × 4 cm) vidd a pálya tetején lévő, azonos színű négyzetbe! A narancs konténert told a raktárba. A jeladót a kar lecsapásával kapcsolod be (a kar vége legyen a lila körben). A végén állj vissza a rajtterületre! A szürke sziklákhoz és a korláthoz ne érj!',
+    help: 'A 4 színes mintát (40 × 40 mm) vidd a pálya tetején lévő, azonos színű négyzetbe! A narancs konténert told a raktárba. A jeladót a kar lecsapásával kapcsolod be (a kar vége legyen a lila körben). A végén állj vissza a rajtterületre! A szürke sziklákhoz és a korláthoz ne érj!',
 
     setup(rand) {
       const order = C.shuffle(['RED', 'BLUE', 'GREEN', 'YELLOW', null, null], rand);

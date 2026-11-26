@@ -159,7 +159,7 @@
     <li><span><b>A foglalkozás a tanárodnál nyílik meg.</b> Amíg zárva van, a feladatok nem látszanak. Amit már megoldottál, azt otthon is visszanézheted.</span></li>
     <li><span><b>Feladat a felületről</b> (például az avatárod): csináld meg, és nyomd meg a <b>Megcsináltam ✓</b> gombot.</span></li>
     <li><span><b>Feladat a pályán:</b> a <b>Megnyitom a pályán</b> gomb megnyitja a pályát a feladattal. A célok megszámozva látszanak, a futás után a konzol megmondja, sikerült-e. Ha igen, ezt látod: 🤖 <b>Mehet a valódi robotra!</b></span></li>
-    <li><span><b>A valódi robot:</b> vidd át a programot a robotra (<a href="#valodi">hogyan?</a>), tedd le a 10,10-es rajtra, indítsd el, és mérd meg vonalzóval, milyen messze állt meg a robot eleje a céltól. A <b>← Vissza a foglalkozáshoz</b> gombbal menj vissza, írd be, hány milliméter volt, és merre ment mellé, aztán nyomd meg a <b>Beírom</b> gombot.</span></li>
+    <li><span><b>A valódi robot:</b> vidd át a programot a robotra (<a href="#valodi">hogyan?</a>), tedd le a 100,100-as rajtra, indítsd el, és mérd meg vonalzóval, milyen messze állt meg a robot eleje a céltól. A <b>← Vissza a foglalkozáshoz</b> gombbal menj vissza, írd be, hány milliméter volt, és merre ment mellé, aztán nyomd meg a <b>Beírom</b> gombot.</span></li>
     <li><span><b>Jön a következő feladat.</b> Mindegyik egy kicsit nehezebb, és mindegyikben a pálya egy újabb eszközét ismered meg. A bónuszfeladat azoknak szól, akik hamar végeznek.</span></li>
   </ol>
   <div class="tip"><b>Fontos</b>A valódi robot nem baj, ha mellémegy: ezt írd be őszintén! A méréseitekből állítjuk be a szimulátort, hogy még jobban hasonlítson a valódi robotra. Ha rosszul írtál be valamit, a <b>Javítom a mérést</b> gombbal kijavíthatod.</div>
@@ -181,7 +181,7 @@
     <li><span><b>A robot hubja.</b> A hub kijelzője (5×5 pötty) és a középső gomb fénye. Amit a programod kiír vagy kigyújt, itt látod.</span></li>
     <li><span><b>Konzol.</b> Itt üzen a robot: hibák, tippek, eredmények. A jelek magyarázata <a href="#konzol">lent van</a>.</span></li>
     <li><span><b>A pálya.</b> Felülnézetből látod a robotot. A kék vonal az útja, a narancs szaggatott keret a rajthelye. A piros pöcök a robot eleje: ezzel „mutat” a robot, ennek kell a célba érnie.</span></li>
-    <li><span><b>Műszerfal.</b> Hol van a robot eleje (x, y centiméterben a pálya bal alsó sarkától), merre néz (irány fokban), és mennyi ideje megy.</span></li>
+    <li><span><b>Műszerfal.</b> Hol van a robot eleje (x, y milliméterben a pálya bal alsó sarkától), merre néz (irány fokban), és mennyi ideje megy.</span></li>
     <li><span><b>Gyakorlás.</b> Itt választasz gyakorló feladatot. A célok megszámozva megjelennek a pályán.</span></li>
     <li><span><b>Megjelenítés.</b> Nyomvonal, rajtvonal, előző próba be- és kikapcsolása, a <a href="#eszkozok">mérőeszközök</a> és a lejátszás sebessége (1×, 2×, 4×).</span></li>
     <li><span><b>Rajthelyzet.</b> Hova tedd le a robotot. <a href="#rajt">Részletesen lent.</a></span></li>
@@ -208,26 +208,26 @@
     <figure><img src="assets/sugo/rajt_palya.jpg" alt="A rajthelyzet a pályán: két narancs méretvonal" loading="lazy"><figcaption>A narancs vonalak megmutatják, milyen messze van a robot a pálya szélétől.</figcaption></figure>
     <figure><img src="assets/sugo/rajt_panel.jpg" alt="A rajthelyzet panel a három számmal" loading="lazy"><figcaption>Ugyanez számokkal. A számokat át is írhatod.</figcaption></figure>
   </div>
-  <h3>Az alaprajt: 10,10</h3>
-  <p>Hacsak a feladat mást nem mond, a robot mindig a <b>10,10-es rajtról</b> indul:</p>
+  <h3>Az alaprajt: 100,100</h3>
+  <p>Hacsak a feladat mást nem mond, a robot mindig a <b>100,100-as rajtról</b> indul:</p>
   <ul>
-    <li>a robot <b>hátulja 10 cm-re</b> van a pálya <b>alsó</b> szélétől,</li>
-    <li>a robot <b>bal oldala 10 cm-re</b> van a pálya <b>bal</b> szélétől,</li>
+    <li>a robot <b>hátulja 100 mm-re</b> van a pálya <b>alsó</b> szélétől,</li>
+    <li>a robot <b>bal oldala 100 mm-re</b> van a pálya <b>bal</b> szélétől,</li>
     <li>a robot <b>felfelé</b> néz (0°).</li>
   </ul>
-  <p>Ha elmozdítottad a robotot, a <b>⌂ Alaprajt (10,10)</b> gomb visszateszi ide.</p>
+  <p>Ha elmozdítottad a robotot, a <b>⌂ Alaprajt (100,100)</b> gomb visszateszi ide.</p>
   <h3>Így tedd le a valódi robotot</h3>
   <ol class="steps">
-    <li>Tegyél egy vonalzót a pálya alsó széle mellé, merőlegesen. Mérj fel 10 cm-t, és ide igazítsd a robot <b>hátulját</b> (a leghátsó részét).</li>
-    <li>Ugyanígy mérj 10 cm-t a bal szélétől, ide igazítsd a robot <b>bal oldalát</b> (a legszélső részét, nem a kereket!).</li>
-    <li>Nézd meg felülről, hogy a robot egyenesen áll-e. Egy fok ferdeség 1 méteren már majdnem 2 cm eltérés!</li>
+    <li>Tegyél egy vonalzót a pálya alsó széle mellé, merőlegesen. Mérj fel 100 mm-t, és ide igazítsd a robot <b>hátulját</b> (a leghátsó részét).</li>
+    <li>Ugyanígy mérj 100 mm-t a bal szélétől, ide igazítsd a robot <b>bal oldalát</b> (a legszélső részét, nem a kereket!).</li>
+    <li>Nézd meg felülről, hogy a robot egyenesen áll-e. Egy fok ferdeség 1000 mm-en már majdnem 20 mm eltérés!</li>
     <li>Ne told meg a robotot indításkor: a gombot óvatosan nyomd meg.</li>
   </ol>
   <h3>Más rajt beállítása</h3>
   <ul>
     <li><b>Egérrel:</b> fogd meg az álló robotot a pályán, és húzd el. 5 mm-es lépésekben igazodik, hogy könnyű legyen kimérni.</li>
     <li><b>Forgatás:</b> a ↺ 90°, ↺ 5°, ↻ 5°, ↻ 90° gombokkal.</li>
-    <li><b>Billentyűzettel:</b> írd be a számokat a narancs dobozba (centiben, tizedesvesszővel is: 12,5), és nyomj <span class="kbd">Enter</span>-t. Az irányhoz fokot írj (0 = felfelé, 90 = jobbra…).</li>
+    <li><b>Billentyűzettel:</b> írd be a számokat a narancs dobozba (milliméterben, pl. 125), és nyomj <span class="kbd">Enter</span>-t. Az irányhoz fokot írj (0 = felfelé, 90 = jobbra…).</li>
   </ul>
   <div class="note"><b>Jó tudni</b>A böngésző megjegyzi a rajthelyzetet. A küldetések és a gyakorló feladatok viszont a saját rajtjukat állítják be, amikor megnyitod őket.</div>
 </section>
@@ -264,7 +264,7 @@
   <div class="pair">
     <figure><img src="assets/sugo/eszkoz_meroszalag_palya.jpg" alt="Mérőszalag a pályán" loading="lazy"></figure>
     <div>
-      <p>Kattints két pontra: kiírja, hány centi a távolságuk. Ha az első kattintás a robot elejének (a piros pöcöknek) a közelébe esik, a mérőszalag rátapad, és a robottal együtt mozog.</p>
+      <p>Kattints két pontra: kiírja, hány milliméter a távolságuk. Ha az első kattintás a robot elejének (a piros pöcöknek) a közelébe esik, a mérőszalag rátapad, és a robottal együtt mozog.</p>
       <div class="warn"><b>Ha ⚠ jelet látsz</b>A robot nem a cél felé néz. Fordulás közben a robot eleje elmozdul (egy körív mentén), ezért a lemért távolság <b>nem</b> lesz jó. Előbb fordulj, utána mérj, vagy használd a célzást.</div>
     </div>
   </div>
@@ -318,16 +318,16 @@
   </div>
   <h3>A szabályok</h3>
   <ul>
-    <li>Mindegyik feladat a <b>10,10-es rajtról</b> indul. Amikor kiválasztod, a robot oda áll.</li>
+    <li>Mindegyik feladat a <b>100,100-as rajtról</b> indul. Amikor kiválasztod, a robot oda áll.</li>
     <li>A célokat <b>sorban</b> kell elérni: előbb az 1-est, aztán a 2-est…</li>
     <li>Egy cél akkor számít, ha a robot <b>eleje</b> (a piros pöcök) a karikán belül <b>megáll</b>. Ha csak átsuhan rajta, az nem ér. Elég, ha egy pillanatra megáll (például két parancs között).</li>
-    <li>A nagy négyzeteknél 2,5 cm, a kicsiknél 1,5 cm a megengedett eltérés a közepétől.</li>
-    <li>A ⌂ jel azt jelenti: <b>vissza a rajtra</b>. Ilyenkor a robotnak ugyanott és ugyanúgy (felfelé nézve) kell megállnia, ahonnan indult: legfeljebb 2 cm és 5° eltéréssel.</li>
+    <li>A nagy négyzeteknél 25 mm, a kicsiknél 15 mm a megengedett eltérés a közepétől.</li>
+    <li>A ⌂ jel azt jelenti: <b>vissza a rajtra</b>. Ilyenkor a robotnak ugyanott és ugyanúgy (felfelé nézve) kell megállnia, ahonnan indult: legfeljebb 20 mm és 5° eltéréssel.</li>
     <li>Futás után a konzol soronként kiírja: ✔ elérted, ✘ nem érted el, és hogy milyen messze álltál meg.</li>
     <li>Ha mindet elérted, 🏅 jelet kapsz, és a feladat mellé pipa kerül. Utána próbáld meg <b>Valóság módban</b> is!</li>
   </ul>
   <div class="tip"><b>A „Segítség” gomb</b>A Gyakorlás panelen a <b>Segítség</b> feliratra kattintva tippet kapsz a feladathoz.</div>
-  <div class="note"><b>A valódi pályán</b>A célok a Pálya1 elemei (piros, fekete, sárga négyzetek), tehát a valódi pályán is ugyanott vannak. Az 1. feladat célja nem egy pályaelem: oda tegyetek egy kis cellux-csíkot (78 cm-re az alsó széltől, a robot elejével egy vonalban).</div>
+  <div class="note"><b>A valódi pályán</b>A célok a Pálya1 elemei (piros, fekete, sárga négyzetek), tehát a valódi pályán is ugyanott vannak. Az 1. feladat célja nem egy pályaelem: oda tegyetek egy kis cellux-csíkot (780 mm-re az alsó széltől, a robot elejével egy vonalban).</div>
 </section>
 
 <!-- ============================================================ -->
@@ -357,7 +357,7 @@
   <p class="lead">Ezt a sorrendet követtük, amikor a szimulátorban megírt programot a valódi robottal próbáltuk ki. Otthon az 1–6. lépést tudod megcsinálni.</p>
   <ol class="steps">
     <li><b>A robot méretei.</b> Egyszer kimértük a robotot, és beírtuk a <b>⚙ Robot méretei</b> ablakba. (Ha nem változott a robot, ezt már nem kell.)</li>
-    <li><b>Rajt.</b> A robot a 10,10-es rajton áll. Ha nem, nyomd meg a <b>⌂ Alaprajt (10,10)</b> gombot.</li>
+    <li><b>Rajt.</b> A robot a 100,100-as rajton áll. Ha nem, nyomd meg a <b>⌂ Alaprajt (100,100)</b> gombot.</li>
     <li><b>Cél kiválasztása.</b> Kinéztünk egy pontot a pályán (vagy kiválasztottunk egy gyakorló feladatot).</li>
     <li><b>Tervezés.</b> Egy célhoz a <b>célzás</b>, több célhoz az <b>útvonaltervező</b>: kattints a célokra, aztán <b>Beírom a programba</b>.</li>
     <li><b>Próba a szimulátorban.</b> <b>Indulj!</b> Ha nem talál, nézd meg a konzolt: mennyivel ment mellé, és merre.</li>
@@ -365,7 +365,7 @@
     <li><b>Átvitel a valódi robotra</b> (lásd lent), és ugyanarról a rajtról, ugyanígy lerakva elindítjuk.</li>
     <li><b>Összevetés.</b> Megmérjük, hol állt meg a valódi robot eleje. Ha több próbánál is ugyanarra csúszik el, az a robot hibája (pl. tengelytáv), azt javítjuk. Ha mindig máshova, az a letevés vagy a csúszás.</li>
   </ol>
-  <div class="tip"><b>Mérési lap</b>Írjátok fel minden próbánál: hányadik próba, melyik program, hol állt meg (x, y centiben a bal alsó saroktól) és merre nézett. Ebből tudjuk majd beállítani, hogy a szimulátor még jobban hasonlítson a valódi robotra.</div>
+  <div class="tip"><b>Mérési lap</b>Írjátok fel minden próbánál: hányadik próba, melyik program, hol állt meg (x, y milliméterben a bal alsó saroktól) és merre nézett. Ebből tudjuk majd beállítani, hogy a szimulátor még jobban hasonlítson a valódi robotra.</div>
 </section>
 
 <!-- ============================================================ -->
@@ -424,7 +424,7 @@
   <details class="faq"><summary>A robot a szimulátorban célba ér, a valóságban nem.</summary>
     <p>Nézd végig ezt a listát, sorban:</p>
     <ol class="steps">
-      <li><b>Ugyanonnan indult?</b> Mérd ki újra a rajtot: hátulja 10 cm, bal oldala 10 cm, egyenesen. A legtöbb hiba itt van.</li>
+      <li><b>Ugyanonnan indult?</b> Mérd ki újra a rajtot: hátulja 100 mm, bal oldala 100 mm, egyenesen. A legtöbb hiba itt van.</li>
       <li><b>Ugyanaz a program?</b> Pont azt töltötted fel, amit a szimulátorban futtattál?</li>
       <li><b>Mindig ugyanarra megy mellé?</b> Akkor a robot beállítása tér el: ha a fordulások rosszak, a tengelytáv (B); ha a távolságok, a kerék átmérője (A).</li>
       <li><b>Mindig máshova megy?</b> Akkor a letevés, a csúszás vagy a túl nagy sebesség az oka. Lassíts, és tedd le pontosabban.</li>

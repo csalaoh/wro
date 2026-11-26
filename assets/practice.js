@@ -1,8 +1,8 @@
 /*
  * Kódfejtő Műhely – gyakorló feladatok az alapmozgásokhoz (Pálya1)
  *
- * Mindegyik a 10,10-es alaprajtról indul: a robot hátulja 10 cm-re az alsó,
- * a bal oldala 10 cm-re a bal pályaszéltől, felfelé néz.
+ * Mindegyik a 100,100-as alaprajtról indul: a robot hátulja 100 mm-re az alsó,
+ * a bal oldala 100 mm-re a bal pályaszéltől, felfelé néz.
  * A célokat sorban kell elérni: a robot ELEJE (a piros mutató) álljon meg a célon.
  * Ha csak átsuhan rajta, az nem számít.
  *
@@ -26,16 +26,16 @@
   };
 
   // stars: 1 = könnyű, 2 = közepes, 3 = nehéz
-  // route: a célok sorban. 'elore500' = 50 cm-rel a rajt előtt, 'haza' = vissza a rajtra.
+  // route: a célok sorban. 'elore500' = 500 mm-rel a rajt előtt, 'haza' = vissza a rajtra.
   const TASKS = [
-    { id: 'gy1', stars: 1, title: 'Egyenesen előre 50 cm', route: ['elore500'],
-      text: 'Menj egyenesen előre úgy, hogy a robot eleje pontosan 50 cm-rel kerüljön előrébb!',
-      tip: 'Ehhez egyetlen parancs kell. Pythonban milliméterben adod meg: robot.straight(500). Blokkal: move ↑ for 50 cm. A valódi pályán tegyetek egy cellux-csíkot a célhoz: 78 cm-re az alsó széltől (a robot eleje a rajtnál 28 cm-nél van).' },
+    { id: 'gy1', stars: 1, title: 'Egyenesen előre 500 mm', route: ['elore500'],
+      text: 'Menj egyenesen előre úgy, hogy a robot eleje pontosan 500 mm-rel kerüljön előrébb!',
+      tip: 'Ehhez egyetlen parancs kell. Pythonban milliméterben adod meg: robot.straight(500). Blokkal: move ↑ for 50 cm. A valódi pályán tegyetek egy cellux-csíkot a célhoz: 780 mm-re az alsó széltől (a robot eleje a rajtnál 280 mm-nél van).' },
     { id: 'gy2', stars: 1, title: 'Fordulj, aztán menj', route: ['piros3'],
       text: 'Állj meg a bal felső négyzetcsoport jobb alsó piros négyzetén!',
       tip: 'Két parancs: egy fordulás és egy egyenes. A célzás eszköz megmondja, mennyit fordulj és mennyit menj. Figyeld meg: a fordulás kicsi, alig 16 fok!' },
     { id: 'gy3', stars: 1, title: 'Kis célpont', route: ['kpiros1'],
-      text: 'Állj meg a bal oldali kis piros négyzeten! Ez csak 2 cm-es, itt pontosnak kell lenni.',
+      text: 'Állj meg a bal oldali kis piros négyzeten! Ez csak 20 mm-es, itt pontosnak kell lenni.',
       tip: 'Ugyanaz, mint az előző, csak nagyobb a fordulás és kisebb a cél. Ha a valódi robot mellémegy, nézd meg a tengelytávot a Robot méretei ablakban!' },
     { id: 'gy4', stars: 2, title: 'Piros, aztán fekete', route: ['piros3', 'fekete'],
       text: 'Először a jobb alsó piros négyzethez menj, onnan a mellette lévő nagy fekete négyzethez!',
@@ -45,7 +45,7 @@
       tip: 'Három fordulás, három egyenes. Írd a programba megjegyzésként (#), melyik sor melyik állomáshoz visz!' },
     { id: 'gy6', stars: 2, title: 'Oda és tolatva vissza', route: ['fekete', 'haza'],
       text: 'Menj a nagy fekete négyzethez, aztán TOLATVA gyere vissza a rajtra, és állj ugyanúgy, ahogy indultál!',
-      tip: 'Visszafelé ugyanazokat a parancsokat kell fordított sorrendben és ellenkező előjellel kiadni: ha oda turn(10), straight(400) volt, vissza straight(-400), turn(-10). A rajtnál 2 cm és 5° az engedett eltérés.' },
+      tip: 'Visszafelé ugyanazokat a parancsokat kell fordított sorrendben és ellenkező előjellel kiadni: ha oda turn(10), straight(400) volt, vissza straight(-400), turn(-10). A rajtnál 20 mm és 5° az engedett eltérés.' },
     { id: 'gy7', stars: 3, title: 'Kis négyzetek túrája', route: ['kpiros2', 'kpiros3', 'kfekete'],
       text: 'Járd végig a három kis négyzetet: lent középen a pirosat, aztán a jobbra lévő pirosat, végül a kis feketét!',
       tip: 'Kicsik a célok és közel vannak egymáshoz, ezért a fordulásokon múlik minden. Kapcsold be a Valóság módot, és nézd meg, hányszor sikerül 5 próbából!' },

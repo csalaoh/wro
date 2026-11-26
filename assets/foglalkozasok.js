@@ -8,7 +8,7 @@
  *        'sim'  – a virtuális pályán kell megoldani (a pálya bírálja), aztán a valódi
  *                 robottal kipróbálni, és beírni, mennyivel tévedett.
  *  route: a célok sorban, a gyakorló feladatok célpontjaival (assets/practice.js SPOTS).
- *         'elore300' = 30 cm-rel a rajt előtt, 'haza' = vissza a rajtra.
+ *         'elore300' = 300 mm-rel a rajt előtt, 'haza' = vissza a rajtra.
  *  real:  true = csak Valóság módban elfogadott.
  *  needs: Pythonban ennek a szövegnek benne kell lennie a programban (pl. 'use_gyro(True)').
  *  tool:  melyik részét tanulja meg a webappnak; help: a Súgó fejezete.
@@ -32,10 +32,10 @@
           tip: 'Az avatárodat a tanárod is látja. Bármikor átállíthatod.' },
         { n: 2, type: 'sim', title: 'Első futás', stars: 1, tool: 'Szerkesztő, Indulj!, konzol', help: 'palya',
           route: ['elore300'],
-          text: 'Menj egyenesen előre úgy, hogy a robot eleje (a piros pöcök) pontosan 30 cm-rel kerüljön előrébb!',
+          text: 'Menj egyenesen előre úgy, hogy a robot eleje (a piros pöcök) pontosan 300 mm-rel kerüljön előrébb!',
           tip: { python: 'Egy sor kell az alapprogram végére: robot.straight(300). A robot milliméterben számol. Nyomd meg az Indulj! gombot, és olvasd el, mit ír a konzol. A Vissza a rajtra gomb visszateszi a robotot.',
                  blocks: 'Húzz egy move ↑ for 30 cm blokkot a többi alá. Nyomd meg az Indulj! gombot, és olvasd el, mit ír a konzol. A Vissza a rajtra gomb visszateszi a robotot.' },
-          realTip: 'A valódi pályán a cél 58 cm-re van az alsó széltől (a robot eleje a rajtnál 28 cm-nél áll). Tegyetek oda egy cellux-csíkot.' },
+          realTip: 'A valódi pályán a cél 580 mm-re van az alsó széltől (a robot eleje a rajtnál 280 mm-nél áll). Tegyetek oda egy cellux-csíkot.' },
         { n: 3, type: 'sim', title: 'A célzás eszköz', stars: 1, tool: '🎯 Célzás', help: 'eszkozok',
           route: ['piros1'],
           text: 'Állj meg a bal felső négyzetcsoport bal felső piros négyzetén!',
@@ -51,7 +51,7 @@
         { n: 6, type: 'sim', title: 'Oda és haza', stars: 2, tool: '🧭 Útvonaltervező: ⌂ Haza', help: 'eszkozok',
           route: ['jfekete', 'haza'],
           text: 'Menj a jobb oldali oszlop fekete négyzetéhez, aztán gyere vissza a rajtra, és állj meg felfelé nézve, ugyanott, ahonnan indultál!',
-          tip: 'Az útvonaltervezőben a célra kattintás után nyomd meg a ⌂ Haza a rajtra gombot. A rajtnál 2 cm és 5° eltérés fér bele.',
+          tip: 'Az útvonaltervezőben a célra kattintás után nyomd meg a ⌂ Haza a rajtra gombot. A rajtnál 20 mm és 5° eltérés fér bele.',
           realTip: 'A valódi robotnál azt mérd: mennyire áll el a robot a narancs rajtkerettől (a hátulja és a bal oldala).' },
         { n: 7, type: 'sim', title: 'Valóság mód', stars: 3, tool: '🎲 Valóság mód', help: 'robot', bonus: true,
           route: ['piros2', 'kpiros2'], real: true,
@@ -71,12 +71,12 @@
           tip: 'Ez a két szám kerül a programodba: DriveBase(…, wheel_diameter=…, axle_track=…). Ha a valódi robot rosszul fordul, általában a tengelytáv a hibás.' },
         { n: 2, type: 'sim', title: 'Egyenesen, gyróval', stars: 1, tool: 'Szerkesztő, konzol', help: 'palya',
           route: ['elore500'], needs: 'use_gyro(True)',
-          text: 'Menj egyenesen előre 50 cm-t úgy, hogy a giroszkóp tartsa az irányt!',
+          text: 'Menj egyenesen előre 500 mm-t úgy, hogy a giroszkóp tartsa az irányt!',
           tip: 'Az alapprogram végére: robot.use_gyro(True), aztán robot.straight(500). A use_gyro nélkül ezt a feladatot nem fogadjuk el.',
-          realTip: 'A valódi pályán a cél 78 cm-re van az alsó széltől. Tegyetek oda egy cellux-csíkot.' },
+          realTip: 'A valódi pályán a cél 780 mm-re van az alsó széltől. Tegyetek oda egy cellux-csíkot.' },
         { n: 3, type: 'sim', title: 'Kis célpont', stars: 1, tool: '🎯 Célzás', help: 'eszkozok',
           route: ['kpiros1'],
-          text: 'Állj meg a bal oldali kis piros négyzeten! Ez csak 2 cm-es, itt pontosnak kell lenni.',
+          text: 'Állj meg a bal oldali kis piros négyzeten! Ez csak 20 mm-es, itt pontosnak kell lenni.',
           tip: 'Mérés → célzás. A pöttyözött ív mutatja, merre mozdul a robot eleje fordulás közben.' },
         { n: 4, type: 'sim', title: 'Három állomás', stars: 2, tool: '🧭 Útvonaltervező', help: 'eszkozok',
           route: ['piros1', 'kfekete', 'kpiros3'],
@@ -85,7 +85,7 @@
         { n: 5, type: 'sim', title: 'Tolatva haza', stars: 2, tool: '🧭 Útvonaltervező: ⌂ Haza', help: 'eszkozok',
           route: ['jfekete', 'jpiros', 'haza'],
           text: 'A jobb oldali oszlop fekete négyzete, fölötte a piros, aztán vissza a rajtra, felfelé nézve.',
-          tip: 'A ⌂ Haza a rajtra előtt pipáld be a „hazafelé tolasson” négyzetet. A rajtnál 2 cm és 5° fér bele.',
+          tip: 'A ⌂ Haza a rajtra előtt pipáld be a „hazafelé tolasson” négyzetet. A rajtnál 20 mm és 5° fér bele.',
           realTip: 'Azt mérd: mennyire áll el a robot a rajtkerettől.' },
         { n: 6, type: 'sim', title: 'Valóság mód', stars: 3, tool: '🎲 Valóság mód', help: 'robot',
           route: ['kpiros2', 'kpiros3', 'kfekete'], real: true,

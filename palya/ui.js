@@ -13,7 +13,7 @@
     square: HEAD + '# 1. Ébresztjük az agyat\nhub = PrimeHub()\n\n# 2. Névadás a motoroknak (a bal motor fordítva van beépítve)\nbal_motor = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb_motor = Motor(Port.B)\n\n# 3. A Szuper-sofőr: kerékátmérő 56 mm, tengelytáv 112 mm\nauto = DriveBase(bal_motor, jobb_motor, wheel_diameter=56, axle_track=112)\n\nhub.display.text("GO")\nhub.speaker.beep(600, 150)\n\n# 4. A bűvös négyzet\nfor i in range(4):\n    auto.straight(200)\n    wait(200)\n    auto.turn(90)\n    wait(200)\n\nhub.display.text("V")\nhub.speaker.beep(800, 300)\n',
     gyro: HEAD + 'hub = PrimeHub()\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nrobot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)\nrobot.settings(straight_speed=240)\nrobot.use_gyro(True)\n\n# Várunk, amíg a giroszkóp bekalibrálja magát\nwhile not hub.imu.ready():\n    wait(10)\n\nfor i in range(4):\n    robot.straight(300)\n    robot.turn(90)\n\nprint("A robot szerint:", robot.angle())\nprint("A giroszkóp szerint:", hub.imu.heading())\n',
     beep: 'from pybricks.hubs import PrimeHub\nfrom pybricks.pupdevices import Motor\nfrom pybricks.parameters import Port\nfrom pybricks.tools import wait\n\nhub = PrimeHub()\nmotor = Motor(Port.A)\n\nhub.display.text("3")\nwait(1000)\nhub.speaker.beep(frequency=600, duration=200)\n\n# Figyeld meg: most csak a bal kerék forog!\nmotor.run_angle(500, 360)\n',
-    color: 'from pybricks.hubs import PrimeHub\nfrom pybricks.pupdevices import Motor, ColorSensor\nfrom pybricks.parameters import Port, Direction, Color\nfrom pybricks.robotics import DriveBase\nfrom pybricks.tools import wait\n\nhub = PrimeHub()\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nauto = DriveBase(bal, jobb, 56, 112)\nszem = ColorSensor(Port.C)\n\n# Menj előre, és 5 cm-enként írd ki, mit lát a színszenzor\nfor i in range(8):\n    print(i * 5, "cm:", szem.color(), szem.reflection())\n    auto.straight(50)\n',
+    color: 'from pybricks.hubs import PrimeHub\nfrom pybricks.pupdevices import Motor, ColorSensor\nfrom pybricks.parameters import Port, Direction, Color\nfrom pybricks.robotics import DriveBase\nfrom pybricks.tools import wait\n\nhub = PrimeHub()\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nauto = DriveBase(bal, jobb, 56, 112)\nszem = ColorSensor(Port.C)\n\n# Menj előre, és 50 mm-enként írd ki, mit lát a színszenzor\nfor i in range(8):\n    print(i * 50, "mm:", szem.color(), szem.reflection())\n    auto.straight(50)\n',
   };
 
   SAMPLES.k3 = 'from pybricks.pupdevices import Motor\nfrom pybricks.parameters import Port, Direction\nfrom pybricks.robotics import DriveBase\n\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nrobot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)\nrobot.settings(straight_speed=240)\n\nrobot.straight(200)\nrobot.turn(90)\n';
@@ -24,7 +24,7 @@
 
   SAMPLES.k5 = 'from pybricks.pupdevices import Motor\nfrom pybricks.parameters import Port, Direction\nfrom pybricks.robotics import DriveBase\n\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nrobot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)\n\n# 1. MEGTANÍTJUK a robotnak, mi az a "negyzet".\n#    Figyeld meg: ettől még NEM mozdul!\ndef negyzet():\n    for i in range(4):\n        robot.straight(150)\n        robot.turn(90)\n\n# 2. KIMONDJUK a szót: most rajzolja meg!\nnegyzet()\n';
   SAMPLES.k6 = 'from pybricks.pupdevices import Motor\nfrom pybricks.parameters import Port, Direction\nfrom pybricks.robotics import DriveBase\n\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nrobot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)\n\n# A szó, amit már ismersz\ndef negyzet():\n    for i in range(4):\n        robot.straight(150)\n        robot.turn(90)\n\n# 1. sor: alul három négyzet egymás mellett\nnegyzet()\n# ... innen folytasd: hogyan jutsz át a következő négyzet sarkába?\n\n# 2. sor: két négyzet, fél négyzettel (75 mm) beljebb\n\n# 3. sor: legfelül egy négyzet, középen\n';
-  SAMPLES.dobogo = 'from pybricks.pupdevices import Motor\nfrom pybricks.parameters import Port, Direction\nfrom pybricks.robotics import DriveBase\n\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nrobot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)\n\n# TANÁRI MEGOLDÁS – a dobogó (oldal: 15 cm)\n\ndef negyzet():\n    for i in range(4):\n        robot.straight(150)\n        robot.turn(90)\n\n# A második szó, amire a gyerekeknek maguktól kell rájönniük:\n# "lépj át a szomszéd négyzet sarkába"\ndef jobbra_lep():\n    robot.turn(90)\n    robot.straight(150)\n    robot.turn(-90)\n\n# 1. sor: 3 négyzet\nnegyzet()\njobbra_lep()\nnegyzet()\njobbra_lep()\nnegyzet()\n\n# Átállás a 2. sor elejére: fel 15 cm, balra 22,5 cm\nrobot.straight(150)\nrobot.turn(-90)\nrobot.straight(225)\nrobot.turn(90)\n\n# 2. sor: 2 négyzet\nnegyzet()\njobbra_lep()\nnegyzet()\n\n# Átállás a 3. sorra: fel 15 cm, balra 7,5 cm\nrobot.straight(150)\nrobot.turn(-90)\nrobot.straight(75)\nrobot.turn(90)\n\n# 3. sor: 1 négyzet\nnegyzet()\n';
+  SAMPLES.dobogo = 'from pybricks.pupdevices import Motor\nfrom pybricks.parameters import Port, Direction\nfrom pybricks.robotics import DriveBase\n\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nrobot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)\n\n# TANÁRI MEGOLDÁS – a dobogó (oldal: 150 mm)\n\ndef negyzet():\n    for i in range(4):\n        robot.straight(150)\n        robot.turn(90)\n\n# A második szó, amire a gyerekeknek maguktól kell rájönniük:\n# "lépj át a szomszéd négyzet sarkába"\ndef jobbra_lep():\n    robot.turn(90)\n    robot.straight(150)\n    robot.turn(-90)\n\n# 1. sor: 3 négyzet\nnegyzet()\njobbra_lep()\nnegyzet()\njobbra_lep()\nnegyzet()\n\n# Átállás a 2. sor elejére: fel 150 mm, balra 225 mm\nrobot.straight(150)\nrobot.turn(-90)\nrobot.straight(225)\nrobot.turn(90)\n\n# 2. sor: 2 négyzet\nnegyzet()\njobbra_lep()\nnegyzet()\n\n# Átállás a 3. sorra: fel 150 mm, balra 75 mm\nrobot.straight(150)\nrobot.turn(-90)\nrobot.straight(75)\nrobot.turn(90)\n\n# 3. sor: 1 négyzet\nnegyzet()\n';
   SAMPLES.k7 = 'from pybricks.hubs import PrimeHub\nfrom pybricks.pupdevices import Motor\nfrom pybricks.parameters import Port, Direction, Color\nfrom pybricks.robotics import DriveBase\nfrom pybricks.tools import wait\n\nhub = PrimeHub()\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nrobot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)\n\n# 1. Odamegyünk a jobb oldali kosárhoz (K2)\nrobot.turn(7.6)\nrobot.straight(258)\n\n# FELVESZEM! – jelzés a bírónak\nhub.light.on(Color.GREEN)\nhub.speaker.beep(800, 200)\nwait(1000)\n\n# 2. Elvisszük a bal felső parcellára, a madárijesztő mellett\nrobot.turn(17.3)\nrobot.straight(370)\n\n# LERAKOM! – jelzés a bírónak\nhub.light.on(Color.BLUE)\nhub.speaker.beep(400, 200)\nwait(1000)\n\n# 3. Most te jössz: hozd el a másik kosarat (K1) a középső parcellára!\n';
 
   SAMPLES.k8 = 'from pybricks.hubs import PrimeHub\nfrom pybricks.pupdevices import Motor, ColorSensor\nfrom pybricks.parameters import Port, Direction\nfrom pybricks.robotics import DriveBase\nfrom pybricks.tools import wait\n\nhub = PrimeHub()\nbal = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb = Motor(Port.B)\nrobot = DriveBase(bal, jobb, wheel_diameter=56, axle_track=112)\n\n# 1. Tolass a falhoz! A robot hátulja nekinyomódik a falnak,\n#    és közben kiegyenesedik.\nrobot.drive(-100, 0)     # lassan hátra\nwait(1500)               # 1,5 másodpercig tolja a falat\nrobot.stop()\n\n# 2. Most már pontosan egyenesen áll: indulhat előre\nrobot.straight(400)\n';
@@ -52,14 +52,14 @@
   // A küldetések célja az edzőpályán: hol álljon meg a mutató vége.
   //  band: egy vonal (y = …) adott tűréssel, opcionálisan egyenes irány;  point: egy pont adott sugárral
   const MISSION_TARGET = {
-    k8: { type: 'band', y: 580, tol: 10, heading: 0, htol: 1.5, label: 'a mutató 2 cm-rel az A vonal előtt, egyenesen' },
-    k9: { type: 'band', y: 730, tol: 10, label: 'a mutató 12 cm-rel az A vonal fölött' },
-    k10: { type: 'band', y: 780, tol: 10, heading: 0, htol: 2.5, label: 'a mutató 17 cm-rel az A vonal fölött, merőlegesen' },
+    k8: { type: 'band', y: 580, tol: 10, heading: 0, htol: 1.5, label: 'a mutató 20 mm-rel az A vonal előtt, egyenesen' },
+    k9: { type: 'band', y: 730, tol: 10, label: 'a mutató 120 mm-rel az A vonal fölött' },
+    k10: { type: 'band', y: 780, tol: 10, heading: 0, htol: 2.5, label: 'a mutató 170 mm-rel az A vonal fölött, merőlegesen' },
     k12: { type: 'point', x: 810, y: 780, r: 20, label: 'a piros cél közepe' },
   };
 
-  // Alaprajt: a robot hátulja 10 cm-re a pálya alsó szélétől, a bal oldala 10 cm-re a bal széltől,
-  // felfelé néz („10,10”). A robot közepét a beállított méretekből számoljuk.
+  // Alaprajt: a robot hátulja 100 mm-re a pálya alsó szélétől, a bal oldala 100 mm-re a bal széltől,
+  // felfelé néz („100,100”). A robot közepét a beállított méretekből számoljuk.
   // A rajzlapon és a házi WRO-n saját rajt van (a WRO-n a rajtmezőben kell állni).
   const FIXED_START = {
     rajzlap: { x: 275, y: 180, heading: 0 },
@@ -139,7 +139,7 @@
     if (!state.starts[k]) state.starts[k] = defaultStart(k);
     return state.starts[k];
   }
-  // Egyszeri átállás a 10,10-es alaprajtra (a régi, máshol álló rajtokat elfelejtjük).
+  // Egyszeri átállás a 100,100-as alaprajtra (a régi, máshol álló rajtokat elfelejtjük).
   if (store.get('startVer', 0) < 2) {
     ['palya1', 'palya2', 'edzo'].forEach((k) => { delete state.starts[k]; });
     store.set('startVer', 2); store.set('starts', state.starts);
@@ -396,7 +396,9 @@
     const availW = Math.max(320, stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
     // Normál nézetben görgetés nélkül is látszik az egész pálya; „Nagy pálya” nézetben
     // a teljes szélességet kitölti (ha kell, a pálya alja legörgethető).
-    const availH = document.body.classList.contains('bigmat') ? Infinity : Math.max(320, window.innerHeight - 110);
+    // a két fejléc (fő menü + eszköztár) magasságát levonjuk, hogy a pálya görgetés nélkül kiférjen
+    const heads = ['siteHeader', 'toolbar'].reduce((s, id) => s + (($(id) && $(id).offsetHeight) || 0), 0);
+    const availH = document.body.classList.contains('bigmat') ? Infinity : Math.max(320, window.innerHeight - heads - 40);
     const s = Math.min(availW / m.width, availH / m.height);
     const w = Math.round(m.width * s), h = Math.round(m.height * s);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -531,7 +533,7 @@
       ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.stroke();
       const d = Math.hypot(state.tape[1][0] - state.tape[0][0], state.tape[1][1] - state.tape[0][1]);
       const warn = tapeWarning();
-      const label = (d / 10).toFixed(1).replace('.', ',') + ' cm' + (warn && warn.bad ? ' ⚠' : '');
+      const label = Math.round(d) + ' mm' + (warn && warn.bad ? ' ⚠' : '');
       if (warn && warn.bad) { ctx.strokeStyle = '#C9393E'; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); ctx.stroke(); ctx.setLineDash([]); }
       const mx = (pts[0][0] + pts[1][0]) / 2, my = (pts[0][1] + pts[1][1]) / 2;
       ctx.font = '800 14px Nunito, sans-serif';
@@ -557,7 +559,7 @@
     const off = norm180(bearing([p.x, p.y], tgt) - p.heading);
     const d = Math.hypot(tgt[0] - state.tape[0][0], tgt[1] - state.tape[0][1]);
     if (Math.abs(off) <= 1) {
-      return { bad: false, text: 'A robot a cél felé néz: ha ' + fmt(d / 10, 1) + ' cm-t megy előre, az eleje a célba ér.' };
+      return { bad: false, text: 'A robot a cél felé néz: ha ' + Math.round(d) + ' mm-t megy előre, az eleje a célba ér.' };
     }
     return {
       bad: true,
@@ -656,7 +658,7 @@
     ctx.beginPath(); ctx.moveTo(tx - 14, ty); ctx.lineTo(tx + 14, ty); ctx.moveTo(tx, ty - 14); ctx.lineTo(tx, ty + 14); ctx.stroke();
     // a megtett út felirata a vonal közepén
     if (Math.abs(d.travel) >= 5) {
-      const label = (d.travel > 0 ? '' : 'tolass ') + fmt(Math.abs(d.travel) / 10, 1) + ' cm';
+      const label = (d.travel > 0 ? '' : 'tolass ') + Math.round(Math.abs(d.travel)) + ' mm';
       const mx = (ax + tx) / 2, my = (ay + ty) / 2;
       ctx.font = '800 14px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       const tw = ctx.measureText(label).width;
@@ -670,7 +672,7 @@
   }
 
   // Rajzlap: a cél-dobogó halvány képe a rajthelyzethez igazítva (a robot tengelyközepe a bal alsó sarok)
-  const PODIUM_SIDE = 150; // a négyzet oldala mm-ben (15 cm) – itt lehet átírni
+  const PODIUM_SIDE = 150; // a négyzet oldala mm-ben – itt lehet átírni
   function podiumSquares(a) {
     return [[0, 0], [a, 0], [2 * a, 0], [a / 2, a], [1.5 * a, a], [a, 2 * a]];
   }
@@ -718,10 +720,10 @@
     let ok, txt;
     if (t.type === 'point') {
       const d = Math.hypot(tip[0] - t.x, tip[1] - t.y);
-      ok = d <= t.r; txt = `a mutató ${fmt(d / 10, 1)} cm-re állt meg a cél közepétől`;
+      ok = d <= t.r; txt = `a mutató ${Math.round(d)} mm-re állt meg a cél közepétől`;
     } else {
       const d = tip[1] - t.y;
-      ok = Math.abs(d) <= t.tol; txt = `a mutató ${fmt(Math.abs(d) / 10, 1)} cm-rel ${d > 0 ? 'túlment' : 'előtte állt meg'}`;
+      ok = Math.abs(d) <= t.tol; txt = `a mutató ${Math.round(Math.abs(d))} mm-rel ${d > 0 ? 'túlment' : 'előtte állt meg'}`;
       if (t.heading != null) {
         let e = ((f.heading - t.heading) % 360 + 540) % 360 - 180;
         txt += `, és ${fmt(Math.abs(e), 1)}°-ot áll ferdén`;
@@ -751,7 +753,7 @@
     return task.route.map((k) => {
       if (k === 'haza') return { home: true, name: 'vissza a rajtra' };
       const el = /^elore(\d+)$/.exec(k);
-      if (el) { const d = +el[1]; return { x: st.x + Math.sin(h) * (P + d), y: st.y + Math.cos(h) * (P + d), r: 20, name: (d / 10) + ' cm-rel a rajt előtt' }; }
+      if (el) { const d = +el[1]; return { x: st.x + Math.sin(h) * (P + d), y: st.y + Math.cos(h) * (P + d), r: 20, name: d + ' mm-rel a rajt előtt' }; }
       return Object.assign({}, PR.SPOTS[k]);
     });
   }
@@ -799,7 +801,7 @@
         const d = Math.hypot(c1[0] - c0[0], c1[1] - c0[1]), e = Math.abs(norm180(f.h - st.heading));
         const good = d <= 20 && e <= 5 && ok.every(Boolean);
         ok.push(good);
-        parts.push(`${good ? '✔' : '✘'} ${i + 1}. haza: ${fmt(d / 10, 1)} cm-re és ${fmt(e, 1)}°-kal állt meg a rajttól` + (good ? '' : ' (2 cm és 5° fér bele)'));
+        parts.push(`${good ? '✔' : '✘'} ${i + 1}. haza: ${Math.round(d)} mm-re és ${fmt(e, 1)}°-kal állt meg a rajttól` + (good ? '' : ' (20 mm és 5° fér bele)'));
         return;
       }
       let hit = -1, best = Infinity;
@@ -810,8 +812,8 @@
         if (d < best) best = d;
       }
       ok.push(hit >= 0);
-      if (hit >= 0) { from = hit; parts.push(`✔ ${i + 1}. ${t.name}: a mutató ${fmt(best / 10, 1)} cm-re állt meg a közepétől`); }
-      else parts.push(`✘ ${i + 1}. ${t.name}: ` + (isFinite(best) ? `a legközelebb ${fmt(best / 10, 1)} cm-re álltál meg tőle (legfeljebb ${fmt(t.r / 10, 1)} cm lehet)` : 'ide már nem jutottál el'));
+      if (hit >= 0) { from = hit; parts.push(`✔ ${i + 1}. ${t.name}: a mutató ${Math.round(best)} mm-re állt meg a közepétől`); }
+      else parts.push(`✘ ${i + 1}. ${t.name}: ` + (isFinite(best) ? `a legközelebb ${Math.round(best)} mm-re álltál meg tőle (legfeljebb ${Math.round(t.r)} mm lehet)` : 'ide már nem jutottál el'));
     });
     // foglalkozás: Valóság mód és kötelező programrész
     const real = $('optReal').checked;
@@ -870,7 +872,7 @@
       stopPlayback(false);
       state.starts[mat] = defaultStart(mat); store.set('starts', state.starts);
       state.pose = null; state.result = null; state.ghost = null;
-      log((t.lesson ? '📋 Foglalkozás, ' + t.n + '. feladat: ' : '🎯 Gyakorló feladat: ') + t.title + '. A robot a 10,10-es rajton áll.', 'c-hint');
+      log((t.lesson ? '📋 Foglalkozás, ' + t.n + '. feladat: ' : '🎯 Gyakorló feladat: ') + t.title + '. A robot a 100,100-as rajton áll.', 'c-hint');
     }
     fillPracticeSel(); render();
   }
@@ -917,7 +919,9 @@
         ? `fordulj ${l.turn > 0 ? 'jobbra' : 'balra'} ${Math.round(Math.abs(l.turn) * R.axleTrack / R.wheelDiameter)} kerékfokot (${fmt(Math.abs(l.turn), 1)}°)`
         : `fordulj ${fmt(Math.abs(l.turn), 1)}°-ot ${l.turn > 0 ? 'jobbra' : 'balra'}`);
     }
-    if (l.len) out.push(l.len > 0 ? `menj előre ${fmt(l.len / 10, 1)} cm-t` : `tolass ${fmt(-l.len / 10, 1)} cm-t`);
+    // blokkban a SPIKE App cm-ben kéri a távolságot, Pythonban mm-ben
+    const len = (v) => blocks ? fmt(v / 10, 1) + ' cm' : Math.round(v) + ' mm';
+    if (l.len) out.push(l.len > 0 ? `menj előre ${len(l.len)}-t` : `tolass ${len(-l.len)}-t`);
     return out.join(', ') || 'nem kell mozdulni';
   }
   function updateRouteBox() {
@@ -937,7 +941,7 @@
   }
   function routeCode(legs) {
     const d = dims(), R = ROBOT(), g = startGeometry();
-    const where = g.axis >= 0 ? `a hátulja ${fmt(g.rear[1] / 10, 1)} cm-re a(z) ${g.rear[0]}, a bal oldala ${fmt(g.left[1] / 10, 1)} cm-re a(z) ${g.left[0]} széltől` : 'ferde rajt';
+    const where = g.axis >= 0 ? `a hátulja ${Math.round(g.rear[1])} mm-re a(z) ${g.rear[0]}, a bal oldala ${Math.round(g.left[1])} mm-re a(z) ${g.left[0]} széltől` : 'ferde rajt';
     if (state.mode === 'blocks') {
       const B = (type, fields, inputs) => Object.assign({ type }, fields ? { fields } : {}, inputs ? { inputs } : {});
       const n = (x) => ({ shadow: { type: 'math_number', fields: { NUM: x } } });
@@ -1096,7 +1100,7 @@
       ctx.fillRect(tx - w / 2, ty - 10, w, 20); ctx.fillStyle = '#B45309'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(label, tx, ty); ctx.restore();
     };
-    const cm = (v) => fmt(v / 10, 1) + ' cm';
+    const mm = (v) => Math.round(v) + ' mm';
     // a hátsó vonal és a bal oldal távolsága a megfelelő pályaszéltől, a bal hátsó saroktól indítva
     const ends = {
       alsó: [c[0], c[1], c[0], 0], bal: [c[0], c[1], 0, c[1]],
@@ -1107,7 +1111,7 @@
       // a feliratot kicsit elhúzzuk a vonaltól, hogy a két felirat ne takarja egymást
       const vert = e[0] === e[2], off = 28;
       const lx = (e[0] + e[2]) / 2 + (vert ? off : 0), ly = (e[1] + e[3]) / 2 + (vert ? 0 : off);
-      line(e[0], e[1], e[2], e[3], cm(dist), lx, ly);
+      line(e[0], e[1], e[2], e[3], mm(dist), lx, ly);
     });
     ctx.restore();
   }
@@ -1116,8 +1120,8 @@
   function buildStartForm() {
     const el = $('startInfo');
     el.innerHTML = `<b>Így tedd le a valódi robotot</b> <span class="sd-tip">(a számokat át is írhatod)</span>
-      <label class="sd-row"><span id="sdL1">A hátulja</span><input id="sdA" type="text" inputmode="decimal"><span id="sdT1">cm</span></label>
-      <label class="sd-row"><span id="sdL2">A bal oldala</span><input id="sdB" type="text" inputmode="decimal"><span id="sdT2">cm</span></label>
+      <label class="sd-row"><span id="sdL1">A hátulja</span><input id="sdA" type="text" inputmode="numeric"><span id="sdT1">mm</span></label>
+      <label class="sd-row"><span id="sdL2">A bal oldala</span><input id="sdB" type="text" inputmode="numeric"><span id="sdT2">mm</span></label>
       <label class="sd-row"><span>Irány</span><input id="sdH" type="text" inputmode="numeric"><span id="sdT3">fok</span></label>
       <div class="sd-msg" id="sdMsg"></div>`;
     ['sdA', 'sdB', 'sdH'].forEach((id) => {
@@ -1134,8 +1138,8 @@
     let h = num($('sdH').value);
     if (!isFinite(h)) { msg.textContent = 'Az irányhoz egy számot írj (0 = felfelé, 90 = jobbra, 180 = lefelé, 270 = balra).'; return; }
     h = ((Math.round(h) % 360) + 360) % 360;
-    const a = num($('sdA').value) * 10, b = num($('sdB').value) * 10;   // cm → mm
-    if (!isFinite(a) || !isFinite(b)) { msg.textContent = 'Írj be egy számot centiben (pl. 6 vagy 6,5).'; return; }
+    const a = num($('sdA').value), b = num($('sdB').value);   // mm
+    if (!isFinite(a) || !isFinite(b)) { msg.textContent = 'Írj be egy számot milliméterben (pl. 100).'; return; }
     const W = R.bodyWidth, B = R.bodyRear, prevAxis = startGeometry().axis;
     const n = { heading: h, x: st.x, y: st.y };
     const axis = h % 90 === 0 ? h / 90 : -1;
@@ -1171,14 +1175,14 @@
     if (!$('sdA')) buildStartForm();
     const g = startGeometry(), act = document.activeElement;
     const put = (id, v) => { if (act !== $(id)) $(id).value = v; };
-    const c1 = (v) => fmt(v / 10, 1);
+    const c1 = (v) => String(Math.round(v));
     if (g.axis >= 0) {
-      $('sdL1').textContent = 'A hátulja'; $('sdT1').textContent = `cm-re a pálya ${g.rear[0]} szélétől`;
-      $('sdL2').textContent = 'A bal oldala'; $('sdT2').textContent = `cm-re a ${g.left[0]} szélétől`;
+      $('sdL1').textContent = 'A hátulja'; $('sdT1').textContent = `mm-re a pálya ${g.rear[0]} szélétől`;
+      $('sdL2').textContent = 'A bal oldala'; $('sdT2').textContent = `mm-re a ${g.left[0]} szélétől`;
       put('sdA', c1(g.rear[1])); put('sdB', c1(g.left[1]));
     } else {
-      $('sdL1').textContent = 'Bal hátsó sarok x'; $('sdT1').textContent = 'cm (a bal széltől)';
-      $('sdL2').textContent = 'Bal hátsó sarok y'; $('sdT2').textContent = 'cm (az alsó széltől)';
+      $('sdL1').textContent = 'Bal hátsó sarok x'; $('sdT1').textContent = 'mm (a bal széltől)';
+      $('sdL2').textContent = 'Bal hátsó sarok y'; $('sdT2').textContent = 'mm (az alsó széltől)';
       put('sdA', c1(g.corner[0])); put('sdB', c1(g.corner[1]));
     }
     put('sdH', String(Math.round(g.st.heading)));
@@ -1192,8 +1196,8 @@
   function updateTele(p, t) {
     // a műszerfal a robot ELEJÉNEK (a mutató végének) helyét mutatja
     const P = ROBOT().pointer, hr = p.heading * Math.PI / 180;
-    $('tx').textContent = fmt((p.x + Math.sin(hr) * P) / 10, 1) + ' cm';
-    $('ty').textContent = fmt((p.y + Math.cos(hr) * P) / 10, 1) + ' cm';
+    $('tx').textContent = Math.round(p.x + Math.sin(hr) * P) + ' mm';
+    $('ty').textContent = Math.round(p.y + Math.cos(hr) * P) + ' mm';
     const h = ((p.heading % 360) + 360) % 360;
     $('th').textContent = fmt(h, 1) + '°';
     $('tt').textContent = t == null ? '–' : fmt(t / 1000, 1) + ' mp';
@@ -1344,8 +1348,8 @@
     const dir = Math.abs(d.turn) < 0.05 ? '' : (d.turn > 0 ? ' jobbra' : ' balra');
     let t = 'Fordulj ' + fmt(Math.abs(d.turn), 1) + '°-ot' + dir;
     if (Math.abs(d.travel) < 5) t += '. A robot eleje ezzel már a célnál van.';
-    else if (d.travel > 0) t += ', aztán menj előre ' + fmt(d.travel / 10, 1) + ' cm-t: a robot eleje (a piros jel) pont a célba ér.';
-    else t += ', aztán tolass ' + fmt(-d.travel / 10, 1) + ' cm-t: a cél közelebb van, mint a robot eleje.';
+    else if (d.travel > 0) t += ', aztán menj előre ' + Math.round(d.travel) + ' mm-t: a robot eleje (a piros jel) pont a célba ér.';
+    else t += ', aztán tolass ' + Math.round(-d.travel) + ' mm-t: a cél közelebb van, mint a robot eleje.';
     $('toolHint').textContent = t;
   }
   $('toolSel').addEventListener('change', () => { state.tape = []; state.tapeFromRobot = false; state.ang = null; state.aim = null; updateToolHint(); updateRouteBox(); render(); });
@@ -1371,7 +1375,7 @@
   });
   function updateMatUi() {
     $('targetRow').hidden = state.mat !== 'rajzlap';
-    $('homeStartBtn').textContent = state.mat === 'rajzlap' || state.wro || state.ch ? '⌂ Alaprajt' : '⌂ Alaprajt (10,10)';
+    $('homeStartBtn').textContent = state.mat === 'rajzlap' || state.wro || state.ch ? '⌂ Alaprajt' : '⌂ Alaprajt (100,100)';
     state.practiceRes = null; showPracticeText();
   }
   $('homeStartBtn').addEventListener('click', () => {
@@ -1380,7 +1384,7 @@
     state.starts[k] = defaultStart(k); store.set('starts', state.starts);
     state.pose = null; state.result = null;
     render();
-    log(state.mat === 'rajzlap' || state.wro || state.ch ? '⌂ A robot az alaprajton áll.' : '⌂ A robot a 10,10-es rajton áll: a hátulja 10 cm-re az alsó, a bal oldala 10 cm-re a bal széltől.', 'c-hint');
+    log(state.mat === 'rajzlap' || state.wro || state.ch ? '⌂ A robot az alaprajton áll.' : '⌂ A robot a 100,100-as rajton áll: a hátulja 100 mm-re az alsó, a bal oldala 100 mm-re a bal széltől.', 'c-hint');
   });
 
   // ------------------------------------------------------------ házi WRO: Ébred a farm
@@ -1980,7 +1984,7 @@
       snapStart(curStart()); store.set('starts', state.starts);
       updateRobotSummary(); render();
       syncProgramDims();
-      log('⚙ Elmentettem a robot méreteit.' + (Math.max(d.length, d.width) > 250 ? ' Figyelem: a WRO-n a robot legfeljebb 25 × 25 × 25 cm lehet a rajtnál!' : ''), 'c-hint');
+      log('⚙ Elmentettem a robot méreteit.' + (Math.max(d.length, d.width) > 250 ? ' Figyelem: a WRO-n a robot legfeljebb 250 × 250 × 250 mm lehet a rajtnál!' : ''), 'c-hint');
     });
     updateRobotSummary();
   })();

@@ -145,10 +145,10 @@
     const many = (t.route || []).length > 1, home = (t.route || []).includes('haza');
     return `<div class="robotbox"><h3>🤖 Mehet a valódi robotra!</h3>
       <ol><li>Vidd át a programot a robotra. <a href="sugo.html#valodi" target="_blank" style="font-weight:800">Hogyan?</a></li>
-        <li>Tedd le a robotot a 10,10-es rajtra, pont úgy, mint a szimulátorban.</li>
+        <li>Tedd le a robotot a 100,100-as rajtra, pont úgy, mint a szimulátorban.</li>
         <li>Indítsd el, és mérd meg vonalzóval: ${home ? 'mennyire áll el a robot a rajttól' : 'milyen messze állt meg a robot eleje ' + (many ? 'az utolsó cél' : 'a cél') + ' közepétől'}.</li>
         ${t.realTip ? `<li>${esc(t.realTip)}</li>` : ''}</ol>
-      <div class="mm"><label for="mm-${t.id}">Eltérés:</label><input id="mm-${t.id}" type="number" min="0" max="3000" step="1" inputmode="numeric" value="${esc(mm)}" data-mm="${t.id}"> milliméter <span class="muted">(1 cm = 10 mm)</span></div>
+      <div class="mm"><label for="mm-${t.id}">Eltérés:</label><input id="mm-${t.id}" type="number" min="0" max="3000" step="1" inputmode="numeric" value="${esc(mm)}" data-mm="${t.id}"> milliméter</div>
       <div><div style="font-weight:800;margin-bottom:6px">Merre ment mellé?</div>
         <div class="dirs">${F.DIRS.map(([k, n]) => `<button type="button" data-dir="${t.id}|${k}" class="${dir === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
       <div class="acts" style="margin-top:4px"><button class="btn btn-green" type="button" data-save="${t.id}">Beírom</button>

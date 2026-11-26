@@ -49,11 +49,11 @@
       id: 'k2',
       title: 'Két barát háttal – a bűvös négyzet',
       story: 'A robotnak két kereke van, mint két lába. Ma megtanítjuk egyenesen menni és pontosan fordulni, és bejárunk vele egy négyzetet.',
-      learn: ['Miért kell a két motort együtt vezérelni?', 'Miért kell az egyik motort „megfordítani”?', 'Hogyan megy a robot pontosan 20 cm-t, és hogyan fordul pontosan 90 fokot?'],
+      learn: ['Miért kell a két motort együtt vezérelni?', 'Miért kell az egyik motort „megfordítani”?', 'Hogyan megy a robot pontosan 200 mm-t, és hogyan fordul pontosan 90 fokot?'],
       rules: [
         { t: 'A két barát háttal', d: 'A bal és a jobb motor egymással szemben ül a robotban. Ha mindkettőnek azt mondjuk: „Forogj előre!”, a robot helyben pörög, mint egy mérges búgócsiga. Ezért az egyik motornak meg kell mondani, hogy neki a fordított forgás az előre.' },
         { t: 'A Szuper-sofőr', d: 'A két kereket egyszerre kell vezényelni, különben a robot kanyarog. Ezt csinálja a Szuper-sofőr: egyszerre fogja mindkét motor kezét.' },
-        { t: 'A robot cipőmérete', d: 'Egy kis kerekű roller egy fordulattal keveset lép, egy traktor nagyot. A robotnak tudnia kell, mekkora a kereke, különben nem tud pontosan centit mérni.' },
+        { t: 'A robot cipőmérete', d: 'Egy kis kerekű roller egy fordulattal keveset lép, egy traktor nagyot. A robotnak tudnia kell, mekkora a kereke, különben nem tud pontosan távolságot mérni.' },
       ],
       python: {
         code: 'from pybricks.hubs import PrimeHub\nfrom pybricks.pupdevices import Motor\nfrom pybricks.parameters import Port, Direction\nfrom pybricks.robotics import DriveBase\nfrom pybricks.tools import wait\n\nhub = PrimeHub()\nbal_motor = Motor(Port.A, Direction.COUNTERCLOCKWISE)\njobb_motor = Motor(Port.B)\nauto = DriveBase(bal_motor, jobb_motor, wheel_diameter=56, axle_track=112)\n\nfor i in range(4):\n    auto.straight(200)\n    wait(200)\n    auto.turn(90)\n    wait(200)',
@@ -62,7 +62,7 @@
           ['DriveBase(bal_motor, jobb_motor, …)', 'A Szuper-sofőr, aki egyszerre vezényli a két kereket.'],
           ['wheel_diameter=56, axle_track=112', 'A robot „személyi igazolványa”: a kerék 56 mm átmérőjű, a két kerék 112 mm-re van egymástól.'],
           ['for i in range(4):', 'Ismételd 4-szer! A behúzott (beljebb kezdődő) sorokat ismétli.'],
-          ['auto.straight(200)', 'Menj egyenesen 200 millimétert, vagyis 20 centit.'],
+          ['auto.straight(200)', 'Menj egyenesen 200 millimétert.'],
           ['auto.turn(90)', 'Fordulj 90 fokot jobbra. Negatív számmal (-90) balra fordul.'],
         ],
         challenge: 'Járd be a négyzetet balra fordulva! Utána próbáld ki: mi történik, ha kitörlöd a Direction.COUNTERCLOCKWISE-t?',
@@ -155,7 +155,7 @@
         explain: [
           ['bal, jobb, robot = …', 'A már ismert Szuper-sofőr a két motorral (2. küldetés).'],
           ['def negyzet():', 'Megtanítjuk a robotnak a „negyzet” szót. A def a „define”, vagyis „meghatározni” szó rövidítése. A név után a zárójel és a kettőspont kötelező.'],
-          ['    for i in range(4): …', 'A szó jelentése: négyszer menj 15 centit (150 mm) és fordulj 90 fokot. Ezek a sorok beljebb kezdődnek, mert a szóhoz tartoznak. Amíg csak eddig ér a program, a robot NEM mozdul!'],
+          ['    for i in range(4): …', 'A szó jelentése: négyszer menj 150 mm-t és fordulj 90 fokot. Ezek a sorok beljebb kezdődnek, mert a szóhoz tartoznak. Amíg csak eddig ér a program, a robot NEM mozdul!'],
           ['negyzet()', 'Itt mondjuk ki a szót. A robot megkeresi, mit jelent a negyzet, és végrehajtja: megrajzolja a négyzetet. Ez a függvényhívás.'],
         ],
         challenge: '1. Töröld ki az utolsó sort (<code>negyzet()</code>), és futtasd! Mit csinál a robot, és miért?<br>2. Írd le kétszer egymás alá: <code>negyzet()</code>. Hány négyzetet látsz a rajzlapon? Miért?<br>3. A két <code>negyzet()</code> közé írd be: <code>robot.turn(-90)</code>. Mit rajzol most a robot?',
@@ -177,7 +177,7 @@
       learn: ['Ugyanazt a szót többször kimondani', 'Útvonaltervezés: hogyan jut el a robot a következő négyzet sarkába?', 'Ha egy mozdulatsor ismétlődik, abból is lehet új szó!'],
       rules: [
         { t: 'A négyzet mindig ugyanott ér véget', d: 'A <code>negyzet()</code> a bal alsó sarokból indul felfelé nézve, és ugyanoda ér vissza, ugyanúgy nézve. Ezért mielőtt kimondod, mindig a következő négyzet bal alsó sarkába kell állnod, felfelé nézve.' },
-        { t: 'Fél négyzet = 7,5 cm', d: 'A felső sorok fél négyzettel beljebb kezdődnek. A négyzet oldala 15 cm (150 mm), a fele 7,5 cm (75 mm).' },
+        { t: 'Fél négyzet = 75 mm', d: 'A felső sorok fél négyzettel beljebb kezdődnek. A négyzet oldala 150 mm, a fele 75 mm.' },
         { t: 'Ha valamit kétszer leírsz, nevezd el!', d: 'Ha azt veszed észre, hogy ugyanazokat a sorokat már másodszor írod le, abból is csinálj új szót! Hogy mi legyen a neve, azt te döntöd el.' },
       ],
       python: {
@@ -185,7 +185,7 @@
         explain: [
           ['def negyzet(): …', 'A múltkori szó. Egyszer tanítjuk meg, aztán annyiszor mondjuk ki, ahányszor kell: a dobogóhoz összesen hatszor.'],
           ['negyzet()', 'Az első négyzet bal alul. A robot a végén visszaér a bal alsó sarokba, és megint felfelé néz.'],
-          ['# ... innen folytasd', 'A te feladatod: a következő négyzet 15 cm-rel jobbra kezdődik. Hogyan jutsz oda úgy, hogy utána megint felfelé nézz? Fordulj, menj, fordulj vissza!'],
+          ['# ... innen folytasd', 'A te feladatod: a következő négyzet 150 mm-rel jobbra kezdődik. Hogyan jutsz oda úgy, hogy utána megint felfelé nézz? Fordulj, menj, fordulj vissza!'],
           ['# 2. sor, # 3. sor', 'A felső sorok egy négyzettel (150 mm) feljebb és fél négyzettel (75 mm) beljebb kezdődnek.'],
         ],
         challenge: 'Rajzold meg a teljes dobogót! A rajzlapon a halványkék dobogóra kell rárajzolnod, és ne legyen kilógó vonal.<br>⭐ Csillagos feladat: tanítsd meg a jobbra lépést is új szóként (például <code>def jobbra_lep():</code>). Hány sorral lett rövidebb a programod?',
@@ -237,7 +237,7 @@
     {
       id: 'k8',
       title: 'Tolass a falhoz!',
-      story: 'A robotot sosem tesszük le tökéletesen egyenesen: pár fokot mindig tévedünk, és ez a pálya végére centikké nő. A versenypálya szélén viszont fal van, és ezt ki lehet használni! Ha a robot hátulja nekinyomódik a falnak, magától kiegyenesedik.',
+      story: 'A robotot sosem tesszük le tökéletesen egyenesen: pár fokot mindig tévedünk, és ez a pálya végére sok milliméterré nő. A versenypálya szélén viszont fal van, és ezt ki lehet használni! Ha a robot hátulja nekinyomódik a falnak, magától kiegyenesedik.',
       learn: ['Miért a barátunk a pálya fala?', 'Hogyan igazítjuk a robotot a falhoz?', 'Időre vezérelt mozgás: drive + wait + stop'],
       rules: [
         { t: 'A fal kiegyenesít', d: 'Ha a robot ferdén tolat a falnak, előbb az egyik sarka ér hozzá. Annak az oldalnak a kereke megáll, a másik tovább tolja, és a robot szépen a falhoz simul.' },
@@ -250,7 +250,7 @@
           ['robot.drive(-100, 0)', 'Lassan hátra indul (−100 mm/s), egyenesen (a 0 azt jelenti, hogy nem kanyarodik). Addig megy, amíg meg nem állítjuk.'],
           ['wait(1500)', 'Közben 1,5 másodpercig várunk. Ennyi idő alatt a robot a falhoz ér, és kiegyenesedik.'],
           ['robot.stop()', 'Megállunk. A robot most egyenesen, a falhoz simulva áll.'],
-          ['robot.straight(400)', 'Innen már pontosan egyenesen indulunk 40 cm-t. A cél a piros sáv: a mutató 2 cm-rel az A vonal előtt álljon meg.'],
+          ['robot.straight(400)', 'Innen már pontosan egyenesen indulunk 400 mm-t. A cél a piros sáv: a mutató 20 mm-rel az A vonal előtt álljon meg.'],
         ],
         challenge: '1. Töröld ki a három tolató sort, és futtasd így! Hova ér a robot? Mennyivel ment mellé?<br>2. Kapcsold be a Robot panelen a <b>Valóság módot</b>, és futtasd többször! Mindig eléri a célt?<br>3. Forgasd el a rajtot még jobban (írd át az irányt 20°-ra)! Még mindig kiegyenesedik?',
       },
@@ -269,7 +269,7 @@
     {
       id: 'k9',
       title: 'Menj a vonalig!',
-      story: 'A falhoz igazodva az irány pontos lesz. De mennyit mentünk? A kerekek csúszhatnak, és minden centi hiba összeadódik. A pályán fekete vonalak vannak: ha a robot egy vonalnál áll meg, onnan pontosan tudja, hol van.',
+      story: 'A falhoz igazodva az irány pontos lesz. De mennyit mentünk? A kerekek csúszhatnak, és minden milliméter hiba összeadódik. A pályán fekete vonalak vannak: ha a robot egy vonalnál áll meg, onnan pontosan tudja, hol van.',
       learn: ['Hogyan lát a színszenzor fekete vonalat?', '„Menj, amíg…” – a while ciklus', 'A távolság újrakalibrálása vonallal'],
       rules: [
         { t: 'Fényesség 0 és 100 között', d: 'A <code>reflection()</code> megmondja, mennyi fény verődik vissza: fehér felett nagy (kb. 100), fekete felett kicsi (kb. 0). Félúton, 50-nél húzzuk meg a határt.' },
@@ -284,7 +284,7 @@
           ['while szem.reflection() > 50:', 'Amíg a szenzor világosat lát (50-nél többet), addig…'],
           ['    wait(5)', '…várunk 5 ezredmásodpercet, és újra megnézzük. A robot közben megy.'],
           ['robot.stop()', 'Ha feketét lát, kilépünk a ciklusból, és megállunk: a szenzor a vonal szélén van.'],
-          ['robot.straight(100)', 'Innen pontosan tudjuk, hol vagyunk: még 10 cm, és a mutató a piros sávban áll.'],
+          ['robot.straight(100)', 'Innen pontosan tudjuk, hol vagyunk: még 100 mm, és a mutató a piros sávban áll.'],
         ],
         challenge: '1. Húzd a robotot közelebb vagy messzebb a vonaltól! Mindig sikerül a cél? Miért?<br>2. Írd át a sebességet 150-ről 400-ra! Mi történik a vonalnál?<br>3. A valódi pályán írasd ki fehér és fekete felett is: <code>print(szem.reflection())</code>. Mi legyen a határ?',
       },
@@ -319,7 +319,7 @@
           ['b_kesz = szem_b.reflection() < 50', 'Igaz, ha a bal szenzor már a fekete vonalon van.'],
           ['if b_kesz: bal.stop() else: bal.run(100)', 'Ha a bal oldal kész, a bal kerék áll. Ha nem, lassan forog előre. Ugyanígy a jobb oldal.'],
           ['robot.straight(-40), igazodj()', 'Egy kicsit vissza, és még egyszer igazodunk: másodszorra sokkal pontosabb.'],
-          ['robot.straight(150)', 'Most merőlegesen állunk a vonalra: 15 cm, és a mutató a piros sávban áll.'],
+          ['robot.straight(150)', 'Most merőlegesen állunk a vonalra: 150 mm, és a mutató a piros sávban áll.'],
         ],
         challenge: '1. Hívd meg az <code>igazodj()</code>-t csak egyszer! Hány fokot áll ferdén a végén? (A konzol kiírja.)<br>2. Hívd meg háromszor! Mennyivel lesz jobb?<br>3. Tedd a robotot nagyon ferdén (30°) a vonal elé! Működik még?',
       },
